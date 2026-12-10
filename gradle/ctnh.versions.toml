@@ -73,9 +73,7 @@ eventwrapper = "6788387"
 twilightforest = "5468648"
 lendercataclysm = "6906993"
 lionfishapi = "5922047"
-legendary = "6750561"
 avaritia = "7224119"
-createnewage = "7452740"
 createvintage = "8429738"
 createliquidfuel = "5217310"
 createoreexcavation = "6633054"
@@ -183,9 +181,7 @@ eventwrapper = { module = "curse.maven:event-wrapper-1256971", version.ref = "ev
 twilightforest = { module = "curse.maven:twilight_forest-227639", version.ref = "twilightforest" }
 lendercataclysm = { module = "curse.maven:lendercataclysm-551586", version.ref = "lendercataclysm" }
 lionfishapi = { module = "curse.maven:lionfish-api-1001614", version.ref = "lionfishapi" }
-legendary = { module = "curse.maven:legendary_survival_overhaul-840254", version.ref = "legendary" }
 avaritia = { module = "curse.maven:re-avaritia-623969", version.ref = "avaritia" }
-createnewage = { module = "curse.maven:create-new-age-905861", version.ref = "createnewage" }
 createvintage = { module = "curse.maven:createvintage-1255448", version.ref = "createvintage" }
 createliquidfuel = { module = "curse.maven:create-liquid-fuel-840734", version.ref = "createliquidfuel" }
 createoreexcavation = { module = "curse.maven:create-ore-excavation-649832", version.ref = "createoreexcavation" }
