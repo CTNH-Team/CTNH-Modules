@@ -1,5 +1,11 @@
 # PROJECT KNOWLEDGE BASE
 
+## Mandatory `ctnh-docs` skill
+
+Before changing any file in this repository or its submodules, every LLM agent must use `ctnh-docs` for the current task: read its `SKILL.md` and follow its routing to read all applicable guides. This covers creating, editing, moving, renaming, or deleting files directly or through tools, including documentation, configuration, assets, and this `AGENTS.md`. The skill is mandatory even when no module guide applies.
+
+If the skill or a required guide cannot be loaded or followed, refuse the modification task before making any changes. Explain why and ask the user to install or repair `ctnh-docs`. Standalone guides, web pages, and prior knowledge are not substitutes.
+
 **Generated:** 2026-08-07
 **Commit:** 24719c7
 **Branch:** master
@@ -30,30 +36,19 @@ CTNH-Modules is a Gradle multi-project workspace for Create: New Horizon core mo
 `-- .run/                     # IntelliJ run configs for module runData/runServer
 ```
 
-`build/`, `.gradle/`, `run/`, `.omo/`, `.codex/`, and `.claude/` are local build, runtime, index, or agent state. They are not implementation sources. There is no local `docs/` directory: module guides are hosted in the separate `CTNH-Docs` repository and fetched via webfetch only.
+`build/`, `.gradle/`, `run/`, `.omo/`, `.codex/`, and `.claude/` are local build, runtime, index, or agent state. They are not implementation sources. There is no local `docs/` directory: module guides are hosted in the separate `CTNH-Docs` repository and accessed through `ctnh-docs`.
 
 ## DOCS ACCESS (ctnh-docs skill)
 Module guides are NOT stored in this worktree. They are published as the **`ctnh-docs` skill** from the separate repository `CTNH-Team/CTNH-Docs` (released daily with a date-versioned tag like `2026-08-07`).
 
-1. **If the `ctnh-docs` skill is installed** (present in the skills directory): use it directly. Read `docs/<Module>/AGENTS.md` and `docs/<Module>/<domain>/AGENTS.md` from the skill as the authoritative guides.
-2. **If the skill is NOT installed**: download it first from the latest release, then use it:
-   ```
-   https://github.com/CTNH-Team/CTNH-Docs/releases/latest
-   ```
-   Download the asset `ctnh-docs-skill-<date>.zip`, extract it into the `~/.agents/skills/` directory (the zip contains a `ctnh-docs/` folder with `SKILL.md`).
-3. **Fallback when the skill is unavailable or stale**: webfetch the raw guide from CTNH-Docs (also date-versioned on `main`):
-   ```
-   https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/<Module>/AGENTS.md
-   https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/<Module>/<domain>/AGENTS.md
-   ```
-   Do NOT read guides from the local filesystem or clone the repository into this workspace.
+Use `references/<Module>/AGENTS.md` and the applicable domain guides under `references/<Module>/<domain>/AGENTS.md` in the skill.
 
 Update flow: edit guides in the `CTNH-Docs` repository, commit and push there; the release workflow packages them into the `ctnh-docs` skill zip. This file's DOMAIN GUIDE ROUTING table is the routing source of truth and must stay in sync.
 
 ## WHERE TO LOOK
 | Task | Location | Notes |
 |------|----------|-------|
-| Pick a module guide | `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/<Module>/AGENTS.md` | webfetch ONLY; read before editing module code (see DOCS ACCESS) |
+| Pick a module guide | `references/<Module>/AGENTS.md` | via `ctnh-docs` only; read before editing module code (see DOCS ACCESS) |
 | Add/remove a module | `settings.gradle`, `modules/<Name>/` | Also add submodule/content under `modules/` when external |
 | Shared build behavior | `build.gradle`, `gradle/scripts/*.gradle` | CTNH modules share plugins; GregTech-Modern is not in `ctnhSubprojects` |
 | Dependency versions | `gradle/ctnh.versions.toml`, `modules/GregTech-Modern/gradle/*.toml` | Root version catalogs import both local CTNH and GTCEu catalogs |
@@ -64,21 +59,21 @@ Update flow: edit guides in the `CTNH-Docs` repository, commit and push there; t
 | Shared Ponder framework | `modules/CTNH-Lib/src/main/java/tech/vixhentx/mcmod/ctnhlib/client/ponder/CTNHPonderSceneBuilder.java` | Core/Energy keep module adapters and scene/tag registrations |
 
 ## DOMAIN GUIDE ROUTING
-Each CTNH module is a separate Gradle subproject and git submodule. Fetch the matching guide from CTNH-Docs via webfetch before editing the corresponding module.
+Each CTNH module is a separate Gradle subproject and git submodule. Fetch the matching guide via `ctnh-docs` before editing the corresponding module.
 
-| Module | Guide (webfetch) | Read before |
+| Module | Guide (`ctnh-docs`) | Read before |
 |--------|-------------------|-------------|
-| CTNH-Core (aggregate/core mod, CI release target) | `docs/CTNH-Core/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTNH-Core/AGENTS.md` | Core gameplay systems, GTCEu integration, large machine registries, cross-mod recipes, Core Ponder scenes |
-| CTNH-Lib (shared support library) | `docs/CTNH-Lib/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTNH-Lib/AGENTS.md` | Shared registrate builders, dynamic datapack, Jade priority, Ponder framework, lang annotations |
-| CTNH-Bio (Biomancy/living machines) | `docs/CTNH-Bio/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTNH-Bio/AGENTS.md` | Living-machine systems, entity/recipe capabilities, biological machines |
-| CTNH-Energy (AE2/energy) | `docs/CTNH-Energy/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTNH-Energy/AGENTS.md` | EU storage/keys/P2P, pattern buffer, quantum computer, AE2 mixins |
-| CTNH-Mana (Botania/Blood Magic) | `docs/CTNH-Mana/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTNH-Mana/AGENTS.md` | Mana multiblocks, rituals, magic integrations, radial UI |
-| CTNH-Astral (astral/worldgen) | `docs/CTNH-Astral/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTNH-Astral/AGENTS.md` | Astral materials, enchantments, custom worldgen/dimensions |
-| CTPP (Create/GregTech compatibility) | `docs/CTPP/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTPP/AGENTS.md` | Kinetic/electric machines, fan catalyst recipes, recipe builders, recipe type tables |
-| Create-Enough-Items (EMI experience) | `docs/Create-Enough-Items/AGENTS.md` → `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/Create-Enough-Items/AGENTS.md` | EMI sidebar/search/recipe-page customization, mixins, static rule JSON |
+| CTNH-Core (aggregate/core mod, CI release target) | `references/CTNH-Core/AGENTS.md` | Core gameplay systems, GTCEu integration, large machine registries, cross-mod recipes, Core Ponder scenes |
+| CTNH-Lib (shared support library) | `references/CTNH-Lib/AGENTS.md` | Shared registrate builders, dynamic datapack, Jade priority, Ponder framework, lang annotations |
+| CTNH-Bio (Biomancy/living machines) | `references/CTNH-Bio/AGENTS.md` | Living-machine systems, entity/recipe capabilities, biological machines |
+| CTNH-Energy (AE2/energy) | `references/CTNH-Energy/AGENTS.md` | EU storage/keys/P2P, pattern buffer, quantum computer, AE2 mixins |
+| CTNH-Mana (Botania/Blood Magic) | `references/CTNH-Mana/AGENTS.md` | Mana multiblocks, rituals, magic integrations, radial UI |
+| CTNH-Astral (astral/worldgen) | `references/CTNH-Astral/AGENTS.md` | Astral materials, enchantments, custom worldgen/dimensions |
+| CTPP (Create/GregTech compatibility) | `references/CTPP/AGENTS.md` | Kinetic/electric machines, fan catalyst recipes, recipe builders, recipe type tables |
+| Create-Enough-Items (EMI experience) | `references/Create-Enough-Items/AGENTS.md` | EMI sidebar/search/recipe-page customization, mixins, static rule JSON |
 
 ## OPERATING CONTRACT
-1. Read this file and the routed module guide (webfetch from CTNH-Docs) before editing module source.
+1. Read this file and the routed module guide (via `ctnh-docs`) before editing module source.
 2. Keep implementation changes in the module's git submodule; keep guidance changes in the `CTNH-Docs` repository, never in this worktree.
 3. Treat `src/main/resources` as authored input and `src/generated/resources` as generated output; regenerate with `runData` instead of hand-editing generated files.
 4. Run the narrowest relevant Gradle task (`:modules:<Module>:runData`, `spotlessCheck`, or `:modules:CTNH-Core:build`), then inspect generated-resource diffs when applicable.
@@ -87,7 +82,7 @@ Each CTNH module is a separate Gradle subproject and git submodule. Fetch the ma
 
 ## CODE CLEANUP SCOPE
 - Default cleanup scope is source code in the branch diff, not `src/generated/resources/`, `build/`, `run/`, or tool indexes. Module guides are not in this worktree; they live in the `CTNH-Docs` repository.
-- Read the routed module guide (webfetch from CTNH-Docs) before evaluating cleanup candidates in a module file.
+- Read the routed module guide (via `ctnh-docs`) before evaluating cleanup candidates in a module file.
 - Lock behavior with existing or new focused validation before removing non-obvious code; CTNH currently has no test suites outside GregTech-Modern.
 - Preserve reflective entry points, GT addon callbacks, Forge event subscribers, generated-data inputs, and compatibility shims unless their replacement is proven.
 - Report skipped cleanup candidates and pre-existing issues instead of broadening scope silently.
@@ -147,7 +142,7 @@ Each CTNH module is a separate Gradle subproject and git submodule. Fetch the ma
 Use Java 17. IntelliJ builds require the bundled JetBrains Runtime as the Gradle JVM.
 
 ## CTPP RECIPE TYPES
-CTPP registers 8 custom GT recipe types (kinetic/electric via `StressRecipeCapability`), 3 Create fan processing recipes, and 23 wrapped Create/addon recipe builders (vanilla, Diesel Generators, Metallurgy, Vintage). Full table and infrastructure details → webfetch `https://raw.githubusercontent.com/CTNH-Team/CTNH-Docs/main/docs/CTPP/AGENTS.md`.
+CTPP registers 8 custom GT recipe types (kinetic/electric via `StressRecipeCapability`), 3 Create fan processing recipes, and 23 wrapped Create/addon recipe builders (vanilla, Diesel Generators, Metallurgy, Vintage). Full table and infrastructure details → see the skill guide `references/CTPP/AGENTS.md`.
 
 ## NOTES
 - CI path filter rebuilds only for `modules/**`, `gradle/**`, Gradle files, wrapper files, and `.github/**`.
