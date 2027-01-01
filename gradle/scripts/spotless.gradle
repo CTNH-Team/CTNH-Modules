@@ -22,3 +22,11 @@ spotless {
         eclipse('4.31').configFile(formatFile)
     }
 }
+
+tasks.named('build').configure {
+    dependsOn 'spotlessApply'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    dependsOn 'spotlessApply'
+}
